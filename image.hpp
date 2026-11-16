@@ -16,7 +16,7 @@ struct image
         data = (uint*)malloc(width * hight * ChannelsNum);
     }
 
-    void setPixel (uint x, uint y, color SetColor)
+    void SetPixel (uint x, uint y, color SetColor)
     {
         // make some checks, set the color
         if (SetColor.ChannelsNum == this->ChannelsNum)
@@ -31,4 +31,10 @@ struct image
             throw std::invalid_argument("set pixel to color with differnt number of color channels");
         }
     }
+
+    color GetPixel(uint x, uint y)
+    {
+        return color(this->data[this->ChannelsNum * (x + (y * this->width))], this->data[this->ChannelsNum * (x + (y * this->width)) + 1], this->data[this->ChannelsNum * (x + (y * this->width))] + 2);
+    }
+
 };
