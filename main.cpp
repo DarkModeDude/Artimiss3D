@@ -1,17 +1,17 @@
 // main file
 
 #include <iostream>
+
 #include "pickcells/pickcells.hpp"
+#include "image.hpp"
 
 
 int main()
 {
-    start();
-    std::cout << "testing testing, lets do this for one.. last.. time" << std::endl;
-    SetPixel({250, 250}, {255, 255, 255});
-    while (true)
-    {
-        DisplayFrame();
-    };
+    image CoolImage(10, 10, 3);
+    color testcolor(3);
+
+    CoolImage.setPixel(0, 0, testcolor);
+
     return 0;
 }

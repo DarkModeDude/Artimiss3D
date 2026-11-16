@@ -1,6 +1,6 @@
 #pragma once
 
-#include <cstrlib>
+#include <cstdlib>
 
 #include "color.hpp"
 
@@ -12,12 +12,12 @@ struct image
 
     image (uint width, uint hight, uint ChannelNum)
     {
-        this.width = width; this.hight = hight; this.ChannelNum = ChannelNum;
+        this->width = width; this->hight = hight; this->ChannelNum = ChannelNum;
         data = (uint*)malloc(width * hight * ChannelNum);
     }
 
-    setPixel (uint x, uint y, color SetColor)
+    void setPixel (uint x, uint y, color SetColor)
     {
         // make some checks, set the color
     }
-}
+};

@@ -5,7 +5,7 @@ struct color
 
     color (uint ChannelsNum)
     {
-        this.ChannelsNum = ChannelsNum;
+        this->ChannelsNum = ChannelsNum;
         data = (uint*)malloc(ChannelsNum);
     }
-}
+};
