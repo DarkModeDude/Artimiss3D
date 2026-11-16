@@ -6,18 +6,29 @@
 
 struct image
 {
-    uint width; uint hight; uint ChannelNum;
+    uint width; uint hight; uint ChannelsNum;
     
     uint* data = nullptr;
 
-    image (uint width, uint hight, uint ChannelNum)
+    image (uint width, uint hight, uint ChannelsNum)
     {
-        this->width = width; this->hight = hight; this->ChannelNum = ChannelNum;
-        data = (uint*)malloc(width * hight * ChannelNum);
+        this->width = width; this->hight = hight; this->ChannelsNum = ChannelsNum;
+        data = (uint*)malloc(width * hight * ChannelsNum);
     }
 
     void setPixel (uint x, uint y, color SetColor)
     {
         // make some checks, set the color
+        if (SetColor.ChannelsNum == this->ChannelsNum)
+        {
+            for (uint i = 0; i <= this->ChannelsNum; i++)
+            {
+                this->data[this->ChannelsNum * (x + (y * this->width)) + i] = *(SetColor.data + i);
+            }
+        }
+        else
+        {
+            throw std::invalid_argument("set pixel to color with differnt number of color channels");
+        }
     }
 };
