@@ -8,11 +8,27 @@
 
 int main()
 {
-    image CoolImage(10, 10, 3);
-    color testcolor(3);
+    uint width = 100; uint hight = 100;
+    image CoolImage(width, hight, 3);
+    color testcolor(253, 255, 255);
 
-    CoolImage.SetPixel(0, 0, testcolor);
+    CoolImage.SetPixel(15, 25, testcolor);
     std::cout << CoolImage.GetPixel(0, 0).data[0] << std::endl;
 
+    start(width, hight);
+
+    while (true)
+    {
+        
+        for (uint x = 0; x < width; x++)
+        {
+            for (uint y = 0; y < hight; y++)
+            {
+                color PixelColor = CoolImage.GetPixel(x, y);
+                SetPixel({x, y}, {PixelColor.data[0], PixelColor.data[1], PixelColor.data[2]});
+            }
+        }
+        DisplayFrame();
+    }
     return 0;
 }
