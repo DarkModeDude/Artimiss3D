@@ -6,14 +6,14 @@
 
 struct image
 {
-    uint width; uint hight; uint ChannelsNum;
+    uint width; uint hight; uint8_t ChannelsNum;
     
-    uint* data = nullptr;
+    uint8_t* data = nullptr;
 
-    image (uint width, uint hight, uint ChannelsNum)
+    image (uint width, uint hight, uint8_t ChannelsNum)
     {
         this->width = width; this->hight = hight; this->ChannelsNum = ChannelsNum;
-        data = (uint*)malloc(width * hight * ChannelsNum);
+        data = static_cast<uint8_t*>(std::calloc(width * hight * ChannelsNum, sizeof(uint8_t)));
     }
 
     void SetPixel (uint x, uint y, color SetColor)
@@ -21,7 +21,7 @@ struct image
         // make some checks, set the color
         if (SetColor.ChannelsNum == this->ChannelsNum)
         {
-            for (uint i = 0; i <= this->ChannelsNum; i++)
+            for (uint i = 0; i < this->ChannelsNum; i++)
             {
                 this->data[this->ChannelsNum * (x + (y * this->width)) + i] = *(SetColor.data + i);
             }
@@ -34,7 +34,6 @@ struct image
 
     color GetPixel(uint x, uint y)
     {
-        return color(this->data[this->ChannelsNum * (x + (y * this->width))], this->data[this->ChannelsNum * (x + (y * this->width)) + 1], this->data[this->ChannelsNum * (x + (y * this->width))] + 2);
+        return color(this->data[this->ChannelsNum * (x + (y * this->width))], this->data[this->ChannelsNum * (x + (y * this->width)) + 1], this->data[this->ChannelsNum * (x + (y * this->width)) + 2]);
     }
-
 };
