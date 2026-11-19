@@ -38,7 +38,7 @@ struct Engine
         vector3 center(((float)this->width) / 2, ((float)this->hight) / 2, 0.f);
         vector3 current((float)x, (float)y, 0.f);
 
-        float dist = std::sqrt(((current.x - center.x) * (current.x - center.x)) + ((current.y - center.y) * (current.y - center.y)));
+        float dist = current.dist(center);
         uint8_t value = static_cast<uint8_t>(dist);
         return color(value, value, value);
     }

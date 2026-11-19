@@ -110,4 +110,9 @@ struct vector3
     {
         *this = *this / scalar;
     }
+
+    float dist(vector3 other)
+    {
+        return std::sqrt(((this->x - other.x) * (this->x - other.x)) + ((this->y - other.y) * (this->y - other.y)) + ((this->z - other.z) * (this->z - other.z)));
+    }
 };
