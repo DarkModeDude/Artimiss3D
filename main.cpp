@@ -25,7 +25,7 @@ int main()
             for (uint y = 0; y < hight; y++)
             {
                 color PixelColor = CoolImage.GetPixel(x, y);
-                SetPixel({x, y}, {PixelColor.data[0], PixelColor.data[1], PixelColor.data[2]});
+                SetPixel({x, y}, PixelColor);
             }
         }
         DisplayFrame();

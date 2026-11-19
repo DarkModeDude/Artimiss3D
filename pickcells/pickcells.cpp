@@ -3,6 +3,8 @@
 #include <SFML/System.hpp>
 #include <SFML/Graphics.hpp>
 
+#include "../color.hpp"
+
 enum FrameStat
 {
     ok, quit, key
@@ -55,13 +57,13 @@ FrameStat DisplayFrame()
     window.display();
 }
 
-void SetPixel(std::array<uint, 2> position, std::array<uint, 3> color)
+void SetPixel(std::array<uint, 2> position, color NewPixelColor)
 {
-    Icanvas.setPixel({position[0], position[1]}, sf::Color(color[0], color[1], color[2]));
+    Icanvas.setPixel({position[0], position[1]}, sf::Color(NewPixelColor.data[0], NewPixelColor.data[1], NewPixelColor.data[2]));
 }
 
-void WipeCanvas(std::array<uint, 3> color={0, 0, 0})
+void WipeCanvas(color WipeColor)
 {
-    sf::Image NewCanvas({WindowWidth, WindowHight}, sf::Color(color[0], color[1], color[2]));
+    sf::Image NewCanvas({WindowWidth, WindowHight}, sf::Color(WipeColor.data[0], WipeColor.data[1], WipeColor.data[2]));
     Icanvas = NewCanvas;
 }
