@@ -10,7 +10,7 @@ int main()
 {
     uint width = 100; uint hight = 100;
     image CoolImage(width, hight, 3);
-    color testcolor(253, 255, 255);
+    color testcolor(255, 255, 255);
 
     CoolImage.SetPixel(15, 25, testcolor);
     std::cout << CoolImage.GetPixel(0, 0).data[0] << std::endl;
