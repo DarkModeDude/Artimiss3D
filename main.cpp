@@ -3,7 +3,7 @@
 #include "pickcells/pickcells.hpp"
 #include "image.hpp"
 
-#include "EngineDummy.hpp"
+#include "RenderEngine.hpp"
 
 int main()
 {
