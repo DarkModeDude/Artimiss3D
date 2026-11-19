@@ -17,12 +17,12 @@ int main()
 
     while (true)
     {
+        image output = RenderEngine.ComputeRender();
         for (uint x = 0; x < width; x++)
         {
             for (uint y = 0; y < hight; y++)
             {
-                // color PixelColor = CoolImage.GetPixel(x, y);
-                // SetPixel({x, y}, PixelColor);
+                SetPixel({x, y}, output.GetPixel(x, y));
             }
         }
         DisplayFrame();
