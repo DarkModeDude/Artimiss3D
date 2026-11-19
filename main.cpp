@@ -5,27 +5,24 @@
 #include "pickcells/pickcells.hpp"
 #include "image.hpp"
 
+#include "EngineDummy.hpp"
 
 int main()
 {
     uint width = 100; uint hight = 100;
-    image CoolImage(width, hight, 3);
-    color testcolor(255, 255, 255);
-
-    CoolImage.SetPixel(15, 25, testcolor);
-    std::cout << CoolImage.GetPixel(0, 0).data[0] << std::endl;
+    
+    Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight));
 
     start(width, hight);
 
     while (true)
     {
-        
         for (uint x = 0; x < width; x++)
         {
             for (uint y = 0; y < hight; y++)
             {
-                color PixelColor = CoolImage.GetPixel(x, y);
-                SetPixel({x, y}, PixelColor);
+                // color PixelColor = CoolImage.GetPixel(x, y);
+                // SetPixel({x, y}, PixelColor);
             }
         }
         DisplayFrame();

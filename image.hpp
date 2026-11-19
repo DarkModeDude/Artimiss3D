@@ -10,6 +10,11 @@ struct image
     
     uint8_t* data = nullptr;
 
+    image ()
+    {
+        this->width = 500 ; this->hight = 500; this->ChannelsNum = 3;
+    }
+
     image (uint width, uint hight, uint8_t ChannelsNum)
     {
         this->width = width; this->hight = hight; this->ChannelsNum = ChannelsNum;
