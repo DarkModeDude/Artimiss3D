@@ -6,6 +6,7 @@
 #include "color.hpp"
 #include "image.hpp"
 #include "pickcells/pickcells.hpp"
+#include "vector3.hpp"
 
 #include <cmath>
 
