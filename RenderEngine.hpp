@@ -7,6 +7,9 @@
 #include "image.hpp"
 #include "pickcells/pickcells.hpp"
 
+#include <cmath>
+
+
 
 // structure for storeing the code for the rendering engine basically:
 struct Engine
@@ -31,7 +34,21 @@ struct Engine
     // function to compute the render and then return the rendered image:
     image ComputeRender()
     {
-        OutputRender.SetPixel(10, 15, color(255, 255, 255)); // this is example code for "computing the render"
+        float CenterX = ((float)this->width) / 2;
+        float CenterY = ((float)this->hight) / 2;
+        float CurrentX = 0.f;
+        float CurrentY = 0.f;        
+        for (uint x = 0; x < this->width; x++)
+        {
+            for (uint y = 0; y < this->hight; y++)
+            {
+                CurrentX = (float)x;
+                CurrentY = (float)y;
+                float dist = std::sqrt(((CurrentX - CenterX) * (CurrentX - CenterX)) + ((CurrentY - CenterY) * (CurrentY - CenterY)));
+                uint8_t value = static_cast<uint8_t>(dist);
+                this->OutputRender.SetPixel(x, y, color(value, value, value));
+            }
+        }
         return OutputRender;
     };
 };
