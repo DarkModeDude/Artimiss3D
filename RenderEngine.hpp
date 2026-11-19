@@ -35,12 +35,10 @@ struct Engine
     // basically a fragment shader:
     color ComputePixel(uint x, uint y)
     {
-        float CenterX = ((float)this->width) / 2;
-        float CenterY = ((float)this->hight) / 2;
-        float CurrentX = 0.f; float CurrentY = 0.f;
-        CurrentX = (float)x; CurrentY = (float)y;
+        vector3 center(((float)this->width) / 2, ((float)this->hight) / 2, 0.f);
+        vector3 current((float)x, (float)y, 0.f);
 
-        float dist = std::sqrt(((CurrentX - CenterX) * (CurrentX - CenterX)) + ((CurrentY - CenterY) * (CurrentY - CenterY)));
+        float dist = std::sqrt(((current.x - center.x) * (current.x - center.x)) + ((current.y - center.y) * (current.y - center.y)));
         uint8_t value = static_cast<uint8_t>(dist);
         return color(value, value, value);
     }
