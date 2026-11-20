@@ -48,13 +48,15 @@ FrameStat DisplayFrame()
 
     // convert the canvas into a sprite that can be renderd to the screen:
     sf::Texture Tcanvas;
-    Tcanvas.loadFromImage(Icanvas);
+    uint8_t JustaVariableToGetRidOfWarning = Tcanvas.loadFromImage(Icanvas); // it only has the variable to get rid of the warning, im so tired of the warning lol
     sf::Sprite Scanvas(Tcanvas);
 
     // send it to the window:
     window.clear();
     window.draw(Scanvas);
     window.display();
+
+    return ok;
 }
 
 void SetPixel(std::array<uint, 2> position, color NewPixelColor)
