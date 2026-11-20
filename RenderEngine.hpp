@@ -37,11 +37,12 @@ struct Engine
     color ComputePixel(uint x, uint y)
     {
         vector3 center(((float)this->width) / 2, ((float)this->hight) / 2, 0.f);
-        center += vector3(20.f, 0.f, 0.f);
-        center = center.rotatedZ(g);
         vector3 current((float)x, (float)y, 0.f);
+        
+        vector3 point = center + vector3(40.f, 0.f, 0.f);
+        point = point.rotatedZ(g, center);
 
-        uint8_t value = (uint8_t)(current.dist(center));
+        uint8_t value = (uint8_t)(current.dist(point));
         return color(value, value, value);
     }
 
@@ -55,7 +56,7 @@ struct Engine
                 this->OutputRender.SetPixel(x, y, ComputePixel(x, y));
             }
         }
-        g += 4.f;
+        g += 0.5f;
         return OutputRender;
     };
 };
