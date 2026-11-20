@@ -171,4 +171,16 @@ struct vector3
 
         return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
     }
+
+    void rotate(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
+    {
+        *this = this->rotatedX(RotationVector.x, PivotPoint).rotatedY(RotationVector.y, PivotPoint).rotatedZ(RotationVector.z, PivotPoint);
+    }
+
+    vector3 rotated(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
+    {
+        vector3 result = *this;
+        result.rotate(RotationVector, PivotPoint);
+        return result;
+    }
 };

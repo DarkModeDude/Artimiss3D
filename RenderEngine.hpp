@@ -40,7 +40,8 @@ struct Engine
         vector3 current((float)x, (float)y, 0.f);
         
         vector3 point = center + vector3(0.f, 0.f, 60.f);
-        point = point.rotatedX(g, center).rotatedZ(g/12, center). rotatedY(g/3, center);
+        // point.rotate(vector3(g, g/12, g/3), center); // these are both the same, i just wanted to test both
+        point = point.rotated(vector3(g, g/12, g/3), center);
 
         uint8_t value = (uint8_t)(current.dist(point));
         return color(value, value, value);
