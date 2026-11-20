@@ -15,6 +15,7 @@
 // structure for storeing the code for the rendering engine basically:
 struct Engine
 {
+    float g = 0.f;
     // engine variables
     uint16_t width = 500; uint16_t hight = 500;
     image OutputRender;
@@ -36,6 +37,8 @@ struct Engine
     color ComputePixel(uint x, uint y)
     {
         vector3 center(((float)this->width) / 2, ((float)this->hight) / 2, 0.f);
+        center += vector3(20.f, 0.f, 0.f);
+        center = center.rotatedZ(g);
         vector3 current((float)x, (float)y, 0.f);
 
         uint8_t value = (uint8_t)(current.dist(center));
@@ -52,6 +55,7 @@ struct Engine
                 this->OutputRender.SetPixel(x, y, ComputePixel(x, y));
             }
         }
+        g += 4.f;
         return OutputRender;
     };
 };
