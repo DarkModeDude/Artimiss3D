@@ -138,6 +138,7 @@ struct vector3
         return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
     }
 
+
     vector3 rotatedX(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
     {
         vector3 ihat(1.f, 0.f, 0.f);
@@ -154,4 +155,20 @@ struct vector3
         return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
     }
 
+
+    vector3 rotatedY(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
+    {
+        vector3 ihat(1.f, 0.f, 0.f);
+        vector3 jhat(0.f, 1.f, 0.f);
+        vector3 khat(0.f, 0.f, 1.f);
+
+        vector3 RelitivePoint = *this - PivotPoint;
+
+
+        ihat = vector3(std::sin(RotationAmount + pi/2), 0.f, std::cos(RotationAmount + pi/2));
+        jhat = vector3(0.f, 1.f, 0.f);
+        khat = vector3(std::sin(RotationAmount), 0.f, std::cos(RotationAmount));
+
+        return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
+    }
 };

@@ -40,7 +40,7 @@ struct Engine
         vector3 current((float)x, (float)y, 0.f);
         
         vector3 point = center + vector3(0.f, 0.f, 60.f);
-        point = point.rotatedX(g, center).rotatedZ(g/12, center);
+        point = point.rotatedX(g, center).rotatedZ(g/12, center). rotatedY(g/3, center);
 
         uint8_t value = (uint8_t)(current.dist(point));
         return color(value, value, value);

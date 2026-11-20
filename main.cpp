@@ -7,7 +7,7 @@
 
 int main()
 {
-    uint width = 400; uint hight = 400; // "get" the width and hight
+    uint width = 700; uint hight = 700; // "get" the width and hight
     
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 
