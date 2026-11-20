@@ -44,7 +44,8 @@ struct Engine
         point = point.rotated(vector3(g, g/12, g/3), center);
 
         uint8_t value = (uint8_t)(current.dist(point));
-        return color(value, value, value);
+        uint8_t ValueAndDot = point.dot(vector3(0.f, 0.f, 1.f))*value;
+        return color(ValueAndDot, ValueAndDot, ValueAndDot);
     }
 
     // function to compute the render and then return the rendered image:
