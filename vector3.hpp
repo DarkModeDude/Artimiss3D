@@ -1,5 +1,7 @@
-#include <cmath>
+#pragma once
 
+#include <cmath>
+#include <iostream>
 
 struct vector3
 {
@@ -187,5 +189,27 @@ struct vector3
     float dot(vector3 other)
     {
         return (this->x * other.x) + (this->y * other.y) + (this->z * other.z);
+    }
+
+    float GetMag()
+    {
+        return this->dist(vector3(0.f, 0.f, 0.f));
+    }
+
+    void normalize()
+    {
+        *this /= this->GetMag();
+    }
+
+    vector3 normalized()
+    {
+        vector3 result = *this;
+        result.normalize();
+        return result;
+    }
+
+    void log()
+    {
+        std::cout << "vector3 at: x: " << this->x << ", y: " << this->y << ", z: " << this->z << std::endl;
     }
 };
