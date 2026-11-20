@@ -1,5 +1,9 @@
+#include <cmath>
+
+
 struct vector3
 {
+    float pi = std::acos(-1.0f); // needs to be moved into a math header file some day
     float x = 0.f;
     float y = 0.f;
     float z = 0.f;
@@ -111,8 +115,26 @@ struct vector3
         *this = *this / scalar;
     }
 
+    // actual functions and such:
+
     float dist(vector3 other)
     {
         return std::sqrt(((this->x - other.x) * (this->x - other.x)) + ((this->y - other.y) * (this->y - other.y)) + ((this->z - other.z) * (this->z - other.z)));
+    }
+
+    vector3 rotatedZ(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
+    {
+        vector3 ihat(1.f, 0.f, 0.f);
+        vector3 jhat(0.f, 1.f, 0.f);
+        vector3 khat(0.f, 0.f, 1.f);
+
+        vector3 RelitivePoint = *this - PivotPoint;
+
+
+        ihat = vector3(std::cos(RotationAmount), std::sin(RotationAmount), 0.f);
+        jhat = vector3(std::cos(RotationAmount + pi/2), std::sin(RotationAmount + pi/2), 0.f);
+        khat = vector3(0.f, 0.f, 1.f);
+
+        return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
     }
 };
