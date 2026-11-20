@@ -39,8 +39,8 @@ struct Engine
         vector3 center(((float)this->width) / 2, ((float)this->hight) / 2, 0.f);
         vector3 current((float)x, (float)y, 0.f);
         
-        vector3 point = center + vector3(40.f, 0.f, 0.f);
-        point = point.rotatedZ(g, center);
+        vector3 point = center + vector3(0.f, 0.f, 60.f);
+        point = point.rotatedX(g, center).rotatedZ(g/12, center);
 
         uint8_t value = (uint8_t)(current.dist(point));
         return color(value, value, value);
