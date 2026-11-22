@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <cstdlib>
+#include <vector>
 
 #include "color.hpp"
 #include "image.hpp"
@@ -16,13 +17,13 @@
 // structure for storeing the code for the rendering engine basically:
 struct Engine
 {
+    float g = -100.f;
     // engine variables
     uint16_t width = 500; uint16_t hight = 500;
     image OutputRender;
+    std::vector<shape*> SceneData;
 
     // testing and temp variables:
-    float g = -100.f;
-    cube ShapeTest = cube();
     
     // default constructor
     Engine ()
@@ -37,19 +38,26 @@ struct Engine
         OutputRender = image(this->width, this->hight, 3); // set the image to a blank image
     };
     
+    void send(std::vector<shape*> data)
+    {
+        this->SceneData = data;
+    }
+
     // basically a fragment shader:
     color ComputePixel(uint x, uint y)
     {
-        ShapeTest.pos = vector3(150.f, 150.f, 0.f);
         vector3 CurrentPosition((float)x, (float)y, g);
 
         uint8_t value = 0.f;
-        if (ShapeTest.SDF(CurrentPosition) <= 0.f)
+        for (int i = 0; i < SceneData.size(); i++)
         {
-            value = 255;
+            if (SceneData[i]->SDF(CurrentPosition) <= 0.f)
+            {
+                value = 255;
+            }
         }
 
-        return color(value, ShapeTest.SDF(CurrentPosition) * 25, value);
+        return color(value, value, value);
     }
 
     // function to compute the render and then return the rendered image:

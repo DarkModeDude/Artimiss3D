@@ -1,15 +1,25 @@
 #include <iostream>
+#include <vector>
 
 #include "pickcells/pickcells.hpp"
 #include "image.hpp"
 
 #include "RenderEngine.hpp"
 
+#include "primatives.hpp"
+
+
 int main()
 {
     uint width = 300; uint hight = 300; // "get" the width and hight
     
+    std::vector<shape*> objects;
+    objects.push_back(new sphere(vector3(150.f, 150.f, 0.f), vector3(), vector3(), 20.f));
+    objects.push_back(new cube(vector3(150.f, 200.f, 0.f), vector3(), vector3(), 20.f));
+
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
+
+    RenderEngine.send(objects);
 
     start(width, hight); // start the pickcells system and initialize the graphical window to write the render too
 

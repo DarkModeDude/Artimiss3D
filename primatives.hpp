@@ -11,7 +11,7 @@ struct shape
     // the core function of the shape:
     virtual float SDF(vector3 point)
     {
-        return this->pos.dist(point) - 20.f;
+        return this->pos.dist(point) - 200.f;
     }
 };
 
