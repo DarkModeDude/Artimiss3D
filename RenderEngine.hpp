@@ -49,7 +49,7 @@ struct Engine
             value = 255;
         }
 
-        return color(value, value, value);
+        return color(value, ShapeTest.SDF(CurrentPosition) * 25, value);
     }
 
     // function to compute the render and then return the rendered image:

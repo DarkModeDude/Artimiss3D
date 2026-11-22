@@ -86,8 +86,14 @@ struct cube: shape
         this->size = size;
     }
 
-    float SDF(vector3 point)
+    float SDF(vector3 point) // i... kinda understand? ill figure it out fully when i sleep again...
     {
-        return std::max(std::max(std::abs(point.x - this->pos.x) - this->size, std::abs(point.y - this->pos.y) - this->size), std::abs(point.z - this->pos.z) - this->size);
+        float distX = std::abs(point.x - this->pos.x) - size;
+        float distY = std::abs(point.y - this->pos.y) - size;
+        float distZ = std::abs(point.z - this->pos.z) - size;
+
+        float outside = std::sqrt(std::max(distX, 0.0f) * std::max(distX, 0.0f) + std::max(distY, 0.0f) * std::max(distY, 0.0f) + std::max(distZ, 0.0f) * std::max(distZ, 0.0f));
+        float inside = std::min(std::max(distX, std::max(distY, distZ)), 0.0f);
+        return outside + inside;
     }
 };
