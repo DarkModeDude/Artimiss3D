@@ -9,6 +9,8 @@
 #include "pickcells/pickcells.hpp"
 #include "vector3.hpp"
 #include "primatives.hpp"
+#include "ray.hpp"
+#include "camera.hpp"
 
 #include <cmath>
 
@@ -21,6 +23,7 @@ struct Engine
     uint16_t width = 500; uint16_t hight = 500;
     image OutputRender;
     std::vector<shape*> SceneData;
+    camera ActiveCamera = camera();
 
     // testing and temp variables:
     
@@ -45,12 +48,9 @@ struct Engine
     // basically a fragment shader:
     color ComputePixel(uint x, uint y)
     {
-        vector3 CurrentPixelPosition((float)x, (float)y, 0.f);
-
+        ray RayCast = ActiveCamera.GetRay(x, y);
+        vector3 CurrentPosition = RayCast.pos;
         uint8_t value = 0.f;
-        
-        vector3 CurrentPosition = CurrentPixelPosition + vector3(0.f, 0.f, 100.f);
-        vector3 RayDirection(0.f, 0.f, -1.f);
         for (int g = 0; g <= 100; g++)
         {
             float MinDist = 4096.f;
@@ -62,7 +62,7 @@ struct Engine
                     return color(255, 255, 255);
                 }
             }
-            CurrentPosition += (RayDirection * MinDist);
+            CurrentPosition += (RayCast.dir * MinDist);
         }
         return color(0, 0, 0);
     }
