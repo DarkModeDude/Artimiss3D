@@ -21,8 +21,8 @@ struct Engine
     image OutputRender;
 
     // testing and temp variables:
-    float g = -20.f;
-    shape sphere = shape();
+    float g = -100.f;
+    sphere SphereTest = sphere();
     
     // default constructor
     Engine ()
@@ -40,16 +40,16 @@ struct Engine
     // basically a fragment shader:
     color ComputePixel(uint x, uint y)
     {
-        sphere.pos = vector3(150.f, 150.f, 0.f);
+        SphereTest.pos = vector3(150.f, 150.f, 0.f);
         vector3 CurrentPosition((float)x, (float)y, g);
 
         uint8_t value = 0.f;
-        if (sphere.SDF(CurrentPosition) <= 0.f)
+        if (SphereTest.SDF(CurrentPosition) <= 0.f)
         {
             value = 255;
         }
 
-        return color(value, value, std::floor(std::abs(sphere.SDF(CurrentPosition))));
+        return color(value, value, value);
     }
 
     // function to compute the render and then return the rendered image:
