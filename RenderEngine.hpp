@@ -22,7 +22,7 @@ struct Engine
 
     // testing and temp variables:
     float g = -100.f;
-    sphere SphereTest = sphere();
+    cube ShapeTest = cube();
     
     // default constructor
     Engine ()
@@ -40,11 +40,11 @@ struct Engine
     // basically a fragment shader:
     color ComputePixel(uint x, uint y)
     {
-        SphereTest.pos = vector3(150.f, 150.f, 0.f);
+        ShapeTest.pos = vector3(150.f, 150.f, 0.f);
         vector3 CurrentPosition((float)x, (float)y, g);
 
         uint8_t value = 0.f;
-        if (SphereTest.SDF(CurrentPosition) <= 0.f)
+        if (ShapeTest.SDF(CurrentPosition) <= 0.f)
         {
             value = 255;
         }

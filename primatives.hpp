@@ -45,10 +45,49 @@ struct sphere: shape
         this->pos = position;
         this->rot = rotation;
         this->scale = scale;
+        this->radius = radius;
     }
 
     float SDF(vector3 point)
     {
         return this->pos.dist(point) - radius;
+    }
+};
+
+struct cube: shape
+{
+    float size = 10.f;
+
+    cube()
+    {
+        this->pos = vector3(0.f, 0.f, 0.f);
+        this->rot = vector3(0.f, 0.f, 0.f);
+        this->scale = vector3(1.f, 1.f, 1.f);
+    }
+
+    // simple basic constructor:
+    cube(vector3 position, vector3 rotation, vector3 scale)
+    {
+        this->pos = position;
+        this->rot = rotation;
+        this->scale = scale;
+    }
+    
+    cube(float size)
+    {
+        this->size = size/2;
+    }
+
+    cube(vector3 position, vector3 rotation, vector3 scale, float size)
+    {
+        this->pos = position;
+        this->rot = rotation;
+        this->scale = scale;
+        this->size = size;
+    }
+
+    float SDF(vector3 point)
+    {
+        return std::max(std::max(std::abs(point.x - this->pos.x) - this->size, std::abs(point.y - this->pos.y) - this->size), std::abs(point.z - this->pos.z) - this->size);
     }
 };
