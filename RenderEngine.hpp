@@ -17,7 +17,6 @@
 // structure for storeing the code for the rendering engine basically:
 struct Engine
 {
-    float g = -100.f;
     // engine variables
     uint16_t width = 500; uint16_t hight = 500;
     image OutputRender;
@@ -46,18 +45,26 @@ struct Engine
     // basically a fragment shader:
     color ComputePixel(uint x, uint y)
     {
-        vector3 CurrentPosition((float)x, (float)y, g);
+        vector3 CurrentPixelPosition((float)x, (float)y, 0.f);
 
         uint8_t value = 0.f;
-        for (int i = 0; i < SceneData.size(); i++)
+        
+        vector3 CurrentPosition = CurrentPixelPosition + vector3(0.f, 0.f, 100.f);
+        vector3 RayDirection(0.f, 0.f, -1.f);
+        for (int g = 0; g <= 100; g++)
         {
-            if (SceneData[i]->SDF(CurrentPosition) <= 0.f)
+            float MinDist = 4096.f;
+            for (int i = 0; i < SceneData.size(); i++)
             {
-                value = 255;
+                MinDist = std::min(SceneData[i]->SDF(CurrentPosition), MinDist);
+                if (MinDist <= 0.0001f)
+                {
+                    return color(255, 255, 255);
+                }
             }
+            CurrentPosition += (RayDirection * MinDist);
         }
-
-        return color(value, value, value);
+        return color(0, 0, 0);
     }
 
     // function to compute the render and then return the rendered image:
@@ -70,7 +77,6 @@ struct Engine
                 this->OutputRender.SetPixel(x, y, ComputePixel(x, y));
             }
         }
-        g += 0.3f;
         return OutputRender;
     };
 };
