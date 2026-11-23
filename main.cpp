@@ -20,13 +20,16 @@ int main()
 
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 
-    RenderEngine.send(objects, ActiveCamera);
-
     start(width, hight); // start the pickcells system and initialize the graphical window to write the render too
 
     // frame loop:
     while (true)
     {
+
+        ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
+        ActiveCamera.rot = vector3() - ActiveCamera.pos;
+        ActiveCamera.rot.normalize();
+        RenderEngine.send(objects, ActiveCamera);
         image output = RenderEngine.ComputeRender(); // compute the render from the rendering engine
 
         // loop over each pixel on the window set up by pickcells

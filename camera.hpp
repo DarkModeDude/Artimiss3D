@@ -7,8 +7,8 @@
 
 struct camera
 {
-    vector3 pos = vector3(0.f, 0.f, 10.f);
-    vector3 rot = vector3(0.f, 0.f, -1.f);
+    vector3 pos = vector3();
+    vector3 rot = vector3();
     float fov = 90;
     uint width = 300;
     uint hight = 300;
