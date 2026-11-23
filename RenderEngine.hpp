@@ -11,8 +11,7 @@
 #include "primatives.hpp"
 #include "ray.hpp"
 #include "camera.hpp"
-
-#include <cmath>
+#include "RandomMath.hpp"
 
 
 
@@ -40,9 +39,10 @@ struct Engine
         OutputRender = image(this->width, this->hight, 3); // set the image to a blank image
     };
     
-    void send(std::vector<shape*> data)
+    void send(std::vector<shape*> data, camera ActiveCamera)
     {
         this->SceneData = data;
+        this->ActiveCamera = ActiveCamera;
     }
 
     // basically a fragment shader:

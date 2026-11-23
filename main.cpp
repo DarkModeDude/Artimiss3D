@@ -3,10 +3,9 @@
 
 #include "pickcells/pickcells.hpp"
 #include "image.hpp"
-
 #include "RenderEngine.hpp"
-
 #include "primatives.hpp"
+#include "camera.hpp"
 
 
 int main()
@@ -17,9 +16,11 @@ int main()
     objects.push_back(new sphere(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
     objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
+    camera ActiveCamera = camera(vector3(0.f, 0.f, 10.f), vector3(0.f, 0.f, -1.f), 120.f, width, hight);
+
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 
-    RenderEngine.send(objects);
+    RenderEngine.send(objects, ActiveCamera);
 
     start(width, hight); // start the pickcells system and initialize the graphical window to write the render too
 
