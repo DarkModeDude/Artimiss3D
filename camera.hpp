@@ -1,16 +1,17 @@
 #pragma once
 
 #include "vector3.hpp"
-#include <cmath>
+#include "RandomMath.hpp"
 #include "ray.hpp"
+#include <iostream>
 
 struct camera
 {
     vector3 pos = vector3(0.f, 0.f, 0.f);
-    vector3 rot = vector3(0.f, 0.f, 0.f);
-    float fov = 110;
-    uint width = 500;
-    uint hight = 500;
+    vector3 rot = vector3(0.f, 0.f, -1.f);
+    float fov = 1;
+    uint width = 300;
+    uint hight = 300;
 
 
     camera()
@@ -43,10 +44,14 @@ struct camera
 
     ray GetRay(uint x, uint y)
     {
+        fov += 1;
         // calculate the direction and position of the ray for the rendering engine to shoot it off and do the rest
         // same as already, ortho for placeholder and testing:
-
-        
-        return ray(vector3((float)x, (float)y, 0.f) + vector3(0.f, 0.f, 100.f), vector3(0.f, 0.f, -1.f));
+        // return ray(this->pos, this->rot.rotated(vector3(((float)x/width)*(this->fov*(pi/180)), ((float)y/hight)*(this->fov*(pi/180)), 0.f)));
+        ray result = ray(this->pos, this->rot.rotated(vector3(MapRange(0.f, (float)this->width, -(fov/2), (fov/2), (float)x), MapRange(0.f, (float)this->hight, -(fov/2), (fov/2), (float)y), 0.f)));
+        // result.pos.log();
+        // result.dir.log();
+        // std::cout << "------" << std::endl;
+        return result;
     }
 };

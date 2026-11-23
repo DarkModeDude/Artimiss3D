@@ -1,11 +1,11 @@
 #pragma once
 
-#include <cmath>
+#include "RandomMath.hpp"
 #include <iostream>
 
 struct vector3
 {
-    float pi = std::acos(-1.0f); // needs to be moved into a math header file some day
+    
     float x = 0.f;
     float y = 0.f;
     float z = 0.f;
