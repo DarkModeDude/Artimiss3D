@@ -15,7 +15,7 @@ int main()
     
     std::vector<shape*> objects;
     objects.push_back(new sphere(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
-    objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 1.5f));
+    objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 

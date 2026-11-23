@@ -54,14 +54,14 @@ struct Engine
         for (int g = 0; g <= 100; g++)
         {
             float MinDist = 4096.f;
-            // for (int i = 0; i < SceneData.size(); i++)
-            // {
-                MinDist = std::min(std::max(SceneData[0]->SDF(CurrentPosition), SceneData[1]->SDF(CurrentPosition)), MinDist);
+            for (int i = 0; i < SceneData.size(); i++)
+            {
+                MinDist = std::min(SceneData[i]->SDF(CurrentPosition), MinDist);
                 if (MinDist <= 0.0001f)
                 {
                     return color(255, 255, 255);
                 }
-            // }
+            }
             CurrentPosition += (RayCast.dir * MinDist);
         }
         return color(0, 0, 0);
@@ -77,8 +77,6 @@ struct Engine
                 this->OutputRender.SetPixel(x, y, ComputePixel(x, y));
             }
         }
-        ActiveCamera.rot.rotate(vector3(0.01f, 0.f, 0.f));
-        ActiveCamera.rot.log();
         return OutputRender;
     };
 };
