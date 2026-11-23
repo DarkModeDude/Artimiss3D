@@ -14,8 +14,8 @@ int main()
     uint width = 300; uint hight = 300; // "get" the width and hight
     
     std::vector<shape*> objects;
-    objects.push_back(new sphere(vector3(150.f, 150.f, 0.f), vector3(), vector3(), 20.f));
-    objects.push_back(new cube(vector3(150.f, 200.f, 0.f), vector3(), vector3(), 20.f));
+    objects.push_back(new sphere(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
+    objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 

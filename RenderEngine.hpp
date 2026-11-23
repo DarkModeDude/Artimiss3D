@@ -20,7 +20,7 @@
 struct Engine
 {
     // engine variables
-    uint16_t width = 500; uint16_t hight = 500;
+    uint16_t width = 300; uint16_t hight = 300;
     image OutputRender;
     std::vector<shape*> SceneData;
     camera ActiveCamera = camera();
