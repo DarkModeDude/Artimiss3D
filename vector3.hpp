@@ -176,7 +176,7 @@ struct vector3
 
     void rotate(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
     {
-        *this = this->rotatedX(RotationVector.x, PivotPoint).rotatedY(RotationVector.y, PivotPoint).rotatedZ(RotationVector.z, PivotPoint);
+        *this = this->rotatedZ(RotationVector.z, PivotPoint).rotatedY(RotationVector.y, PivotPoint).rotatedX(RotationVector.x, PivotPoint);
     }
 
     vector3 rotated(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
