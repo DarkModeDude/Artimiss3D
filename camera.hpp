@@ -46,7 +46,7 @@ struct camera
     {
         // calculate the direction and position of the ray for the rendering engine to shoot it off and do the rest
         ray result = ray(this->pos,
-            this->rot + (vector3(
+            this->rot.rotated(vector3(
                 degreesToRadians(MapRange(0.f, (float)this->width, -(fov*0.5), (fov*0.5), (float)x)),
                 degreesToRadians(MapRange(0.f, (float)this->hight, -(fov*0.5), (fov*0.5), (float)y)), 0.f)
         ));

@@ -11,13 +11,13 @@
 
 int main()
 {
-    uint width = 300; uint hight = 300; // "get" the width and hight
+    uint width = 100; uint hight = 100; // "get" the width and hight
     
     std::vector<shape*> objects;
     objects.push_back(new sphere(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
     objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
-    camera ActiveCamera = camera(vector3(0.f, 0.f, 10.f), vector3(0.f, 0.f, 0.f), 120.f, width, hight);
+    camera ActiveCamera = camera(vector3(100.f, 0.f, 0.f), vector3(0.f, 0.f, 0.f), 120.f, width, hight);
 
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 
@@ -28,10 +28,11 @@ int main()
     {
 
         ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
-        ActiveCamera.fov = 120.f;
+        ActiveCamera.fov = 10.f;
         ActiveCamera.rot = vector3() - ActiveCamera.pos;
         ActiveCamera.rot.normalize();
-        ActiveCamera.rot.log();
+        // ActiveCamera.rot.log();
+        ActiveCamera.pos.log();
         RenderEngine.send(objects, ActiveCamera);
 
 

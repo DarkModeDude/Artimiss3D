@@ -51,7 +51,7 @@ struct Engine
         ray RayCast = ActiveCamera.GetRay(x, y);
         vector3 CurrentPosition = RayCast.pos;
         uint8_t value = 0.f;
-        for (int g = 0; g <= 30; g++)
+        for (int g = 0; g <= 100; g++)
         {
             float MinDist = 4096.f;
             for (int i = 0; i < SceneData.size(); i++)
