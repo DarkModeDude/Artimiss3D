@@ -26,9 +26,10 @@ int main()
     while (true)
     {
 
-        ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
-        ActiveCamera.rot = vector3() - ActiveCamera.pos;
-        ActiveCamera.rot.normalize();
+        ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, -1.f));
+        ActiveCamera.fov = 600.f;
+        // ActiveCamera.rot = vector3() - ActiveCamera.pos;
+        // ActiveCamera.rot.normalize();
         RenderEngine.send(objects, ActiveCamera);
         image output = RenderEngine.ComputeRender(); // compute the render from the rendering engine
 
