@@ -6,6 +6,7 @@
 #include "RenderEngine.hpp"
 #include "primatives.hpp"
 #include "camera.hpp"
+#include "RandomMath.hpp"
 
 
 int main()
@@ -16,7 +17,7 @@ int main()
     objects.push_back(new sphere(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
     objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
-    camera ActiveCamera = camera(vector3(0.f, 0.f, 10.f), vector3(0.f, 0.f, -1.f), 120.f, width, hight);
+    camera ActiveCamera = camera(vector3(0.f, 0.f, 10.f), vector3(0.f, 0.f, 0.f), 120.f, width, hight);
 
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 
@@ -26,11 +27,14 @@ int main()
     while (true)
     {
 
-        ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, -1.f));
-        ActiveCamera.fov = 600.f;
-        // ActiveCamera.rot = vector3() - ActiveCamera.pos;
-        // ActiveCamera.rot.normalize();
+        ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
+        ActiveCamera.fov = 120.f;
+        ActiveCamera.rot = vector3() - ActiveCamera.pos;
+        ActiveCamera.rot.normalize();
+        ActiveCamera.rot.log();
         RenderEngine.send(objects, ActiveCamera);
+
+
         image output = RenderEngine.ComputeRender(); // compute the render from the rendering engine
 
         // loop over each pixel on the window set up by pickcells
