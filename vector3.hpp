@@ -191,6 +191,16 @@ struct vector3
         return (this->x * other.x) + (this->y * other.y) + (this->z * other.z);
     }
 
+    // i dont fully understand this yet, i must learn it later, i need to have a full and complete understanding of every component in artimiss
+    vector3 Crossproduct(vector3 other)
+    {
+        return vector3(
+            this->y * other.z - this->z * other.y,
+            this->z * other.x - this->x * other.z,
+            this->x * other.y - this->y * other.x
+        )
+    }
+
     float GetMag()
     {
         return this->dist(vector3(0.f, 0.f, 0.f));
