@@ -126,7 +126,7 @@ struct vector3
 
 
     // ah finally, this took so long to understand!
-    vector3 RodrigRotate(float theta, vector3 axis)
+    vector3 RodrigRotated(float theta, vector3 axis)
     {
         vector3 vOrth = axis * (this->dot(axis));
         vector3 vPurp = *this - vOrth;
@@ -135,7 +135,7 @@ struct vector3
 
     void rotate(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f)) // the pivot point just doesnt work right now lol
     {
-        *this = this->RodrigRotate(RotationVector.x, vector3(0.f, 0.f, 1.f)).RodrigRotate(RotationVector.y, vector3(0.f, 1.f, 0.f)).RodrigRotate(RotationVector.z, vector3(0.f, 0.f, 1.f));
+        *this = this->RodrigRotated(RotationVector.x, vector3(0.f, 0.f, 1.f)).RodrigRotated(RotationVector.y, vector3(0.f, 1.f, 0.f)).RodrigRotated(RotationVector.z, vector3(0.f, 0.f, 1.f));
     }
 
     vector3 rotated(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
