@@ -126,66 +126,16 @@ struct vector3
 
 
     // ah finally, this took so long to understand!
-    vector3 RodrigRotate(vector3 axis, float theta)
+    vector3 RodrigRotate(float theta, vector3 axis)
     {
         vector3 vOrth = axis * (this->dot(axis));
         vector3 vPurp = *this - vOrth;
         return (vOrth + ((vPurp * std::cos(theta)) + (axis.Crossproduct(vPurp) * std::sin(theta))));
     }
 
-    vector3 rotatedZ(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
+    void rotate(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f)) // the pivot point just doesnt work right now lol
     {
-        vector3 ihat(1.f, 0.f, 0.f);
-        vector3 jhat(0.f, 1.f, 0.f);
-        vector3 khat(0.f, 0.f, 1.f);
-
-        vector3 RelitivePoint = *this - PivotPoint;
-
-
-        ihat = vector3(std::cos(RotationAmount), std::sin(RotationAmount), 0.f);
-        jhat = vector3(std::cos(RotationAmount + pi/2), std::sin(RotationAmount + pi/2), 0.f);
-        khat = vector3(0.f, 0.f, 1.f);
-
-        return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
-    }
-
-
-    vector3 rotatedX(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
-    {
-        vector3 ihat(1.f, 0.f, 0.f);
-        vector3 jhat(0.f, 1.f, 0.f);
-        vector3 khat(0.f, 0.f, 1.f);
-
-        vector3 RelitivePoint = *this - PivotPoint;
-
-
-        ihat = vector3(1.f, 0.f, 0.f);
-        jhat = vector3(0.f, std::cos(RotationAmount), std::sin(RotationAmount));
-        khat = vector3(0.f, std::cos(RotationAmount + pi/2), std::sin(RotationAmount + pi/2));
-
-        return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
-    }
-
-
-    vector3 rotatedY(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
-    {
-        vector3 ihat(1.f, 0.f, 0.f);
-        vector3 jhat(0.f, 1.f, 0.f);
-        vector3 khat(0.f, 0.f, 1.f);
-
-        vector3 RelitivePoint = *this - PivotPoint;
-
-
-        ihat = vector3(std::sin(RotationAmount + pi/2), 0.f, std::cos(RotationAmount + pi/2));
-        jhat = vector3(0.f, 1.f, 0.f);
-        khat = vector3(std::sin(RotationAmount), 0.f, std::cos(RotationAmount));
-
-        return (ihat * RelitivePoint.x) + (jhat * RelitivePoint.y) + (khat * RelitivePoint.z) + PivotPoint;
-    }
-
-    void rotate(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
-    {
-        *this = this->rotatedX(RotationVector.x, PivotPoint).rotatedY(RotationVector.y, PivotPoint).rotatedZ(RotationVector.z, PivotPoint);
+        *this = this->RodrigRotate(RotationVector.x, vector3(0.f, 0.f, 1.f)).RodrigRotate(RotationVector.y, vector3(0.f, 1.f, 0.f)).RodrigRotate(RotationVector.z, vector3(0.f, 0.f, 1.f));
     }
 
     vector3 rotated(vector3 RotationVector, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
