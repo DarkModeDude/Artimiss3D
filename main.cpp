@@ -14,7 +14,7 @@ int main()
     uint width = 300; uint hight = 300; // "get" the width and hight
     
     std::vector<shape*> objects;
-    objects.push_back(new sphere(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
+    objects.push_back(new sphere(vector3(4.f, 0.f, 0.f), vector3(), vector3(), 1.f));
     objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
     camera ActiveCamera = camera(vector3(10.f, 0.f, 0.f), vector3(0.f, 0.f, 0.f), 120.f, width, hight);
