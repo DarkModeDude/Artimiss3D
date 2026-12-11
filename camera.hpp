@@ -44,12 +44,16 @@ struct camera
 
     ray GetRay(uint x, uint y)
     {
+
+        vector3 CamRight = this->rot.Crossproduct(vector3(0.f, 0.f, 1.f)).normalized();
+        vector3 CamUp = this->rot.Crossproduct(CamRight).normalized();
+        
+        vector3 raydir = this->rot;
+        raydir.RodrigRotate(degreesToRadians(MapRange(0.f, (float)this->width, -(fov*0.5), (fov*0.5), (float)x)), CamUp);
+        raydir.RodrigRotate(degreesToRadians(MapRange(0.f, (float)this->hight, -(fov*0.5), (fov*0.5), (float)y)), CamRight);
+
         // calculate the direction and position of the ray for the rendering engine to shoot it off and do the rest
-        ray result = ray(this->pos,
-            this->rot.rotated(vector3(
-                degreesToRadians(MapRange(0.f, (float)this->width, -(fov*0.5), (fov*0.5), (float)x)),
-                degreesToRadians(MapRange(0.f, (float)this->hight, -(fov*0.5), (fov*0.5), (float)y)), 0.f)
-        ));
+        ray result = ray(this->pos, raydir);
         return result;
     }
 };
