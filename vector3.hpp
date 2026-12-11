@@ -124,6 +124,15 @@ struct vector3
         return std::sqrt(((this->x - other.x) * (this->x - other.x)) + ((this->y - other.y) * (this->y - other.y)) + ((this->z - other.z) * (this->z - other.z)));
     }
 
+
+    // ah finally, this took so long to understand!
+    vector3 RodrigRotate(vector3 axis, float theta)
+    {
+        vector3 vOrth = axis * (this->dot(axis));
+        vector3 vPurp = *this - vOrth;
+        return (vOrth + ((vPurp * std::cos(theta)) + (axis.Crossproduct(vPurp) * std::sin(theta))));
+    }
+
     vector3 rotatedZ(float RotationAmount, vector3 PivotPoint=vector3(0.f, 0.f, 0.f))
     {
         vector3 ihat(1.f, 0.f, 0.f);
