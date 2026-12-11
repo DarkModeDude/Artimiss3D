@@ -28,6 +28,7 @@ int main()
     {
 
         ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
+        ActiveCamera.pos.rotate(vector3(0.1f, 0.f, 0.f), vector3(0.f, 0.f, 0.f));
         ActiveCamera.fov = 70.f;
         ActiveCamera.rot = vector3() - ActiveCamera.pos;
         ActiveCamera.rot.normalize();
