@@ -11,7 +11,7 @@
 
 int main()
 {
-    uint width = 300; uint hight = 300; // "get" the width and hight
+    uint width = 200; uint hight = 50; // "get" the width and hight
     
     std::vector<shape*> objects;
     objects.push_back(new sphere(vector3(4.f, 0.f, 0.f), vector3(), vector3(), 1.f));
