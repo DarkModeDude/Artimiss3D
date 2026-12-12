@@ -70,6 +70,11 @@ struct camera
     ray GetRay(uint x, uint y)
     {
         vector3 CamRight = this->dir.Crossproduct(vector3(0.f, 0.f, 1.f)).normalized();
+        if (CamRight.GetMag() < 1e-6f)
+        {
+            CamRight = vector3(1.f, 0.f, 0.f);
+        }
+
         vector3 CamUp = this->dir.Crossproduct(CamRight).normalized();
         
         vector3 raydir = this->dir;
