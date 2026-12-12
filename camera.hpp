@@ -77,4 +77,9 @@ struct camera
         raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->hight, -(this->Yfov*0.5), (this->Yfov*0.5), (float)y)), CamRight);
         return ray(this->pos, raydir);
     }
+
+    void LookAt(vector3 Point)
+    {
+        this->dir = (Point - this->pos).normalized();
+    }
 };
