@@ -7,14 +7,9 @@
 
 struct camera
 {
-    vector3 pos = vector3();
-    vector3 dir = vector3();
-    float fov = 90;
+private:
     float Xfov;
     float Yfov;
-    uint width = 300;
-    uint hight = 300;
-    float roll = 0.f;
 
     // allows for non square image ratios without distortion
     void CalculateFov()
@@ -36,11 +31,21 @@ struct camera
         }
     }
 
+public:
+    vector3 pos = vector3();
+    vector3 dir = vector3();
+    float fov = 90;
+    uint width = 300;
+    uint hight = 300;
+    float roll = 0.f;
+
+    // default constructor
     camera()
     {
         CalculateFov();
     }
 
+    // simple constructor
     camera(vector3 position, vector3 direction, float fov)
     {
         this->pos = position;
@@ -49,7 +54,8 @@ struct camera
         CalculateFov();
     }
 
-    camera(vector3 position, vector3 direction, float fov, uint width, uint hight)
+    // full constructor
+    camera(vector3 position, vector3 direction, float fov, uint width, uint hight, float roll)
     {
         this->pos = position;
         this->dir = direction.normalized();
@@ -57,11 +63,12 @@ struct camera
         this->width = width;
         this->hight = hight;
         CalculateFov();
+        this->roll = roll;
     }
 
-    camera(uint width, uint hight, float fov)
+    // set the render output ratio (since it also requires a function call to correctly calculate the vertical and horizontal fov-es separately)
+    void SetRes(uint width, uint hight)
     {
-        this->fov = fov;
         this->width = width;
         this->hight = hight;
         CalculateFov();
@@ -71,7 +78,7 @@ struct camera
     ray GetRay(uint x, uint y)
     {
         vector3 CamRight = this->dir.Crossproduct(vector3(0.f, 0.f, 1.f)).normalized();
-        if (CamRight.GetMag() < 1e-6f || std::isnan(CamRight.GetMag()) == 1)
+        if (CamRight.GetMag() < 1e-6f || std::isnan(CamRight.GetMag()) == 1) // in case the dir and the world up vectors are orthogonal
         {
             CamRight = vector3(1.f, 0.f, 0.f);
         }
@@ -79,14 +86,15 @@ struct camera
         vector3 CamUp = this->dir.Crossproduct(CamRight).normalized();
         
         vector3 raydir = this->dir;
-        raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->width, -(this->Xfov*0.5), (this->Xfov*0.5), (float)x)), CamUp);
-        raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->hight, -(this->Yfov*0.5), (this->Yfov*0.5), (float)y)), CamRight);
-        raydir = raydir.RodrigRotated(degreesToRadians(this->roll), this->dir);
+        raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->width, -(this->Xfov*0.5), (this->Xfov*0.5), (float)x)), CamUp); // horizontal rotation
+        raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->hight, -(this->Yfov*0.5), (this->Yfov*0.5), (float)y)), CamRight); // vertical rotation
+        raydir = raydir.RodrigRotated(degreesToRadians(this->roll), this->dir); // another for camera roll
         return ray(this->pos, raydir);
     }
 
+    // point the camera at a specific vector
     void LookAt(vector3 Point)
     {
         this->dir = (Point - this->pos).normalized();
     }
-};
+}; // wow, exactly 100 lines, thats pretty crazy cool!
