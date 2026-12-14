@@ -20,7 +20,7 @@ int main()
     objects.push_back(new cube(vector3(0.f, 0.f, 0.f), vector3(), vector3(), 2.f));
 
     // create and set up camera and render engine objects:
-    camera ActiveCamera = camera(vector3(10.f, 1.f, 0.f), vector3(0.f, 0.f, 0.f), 120.f, width, hight);
+    camera ActiveCamera = camera(vector3(10.f, 1.f, 0.f), vector3(0.f, 0.f, 0.f), 80.f, width, hight);
     Engine RenderEngine(static_cast<uint16_t>(width), static_cast<uint16_t>(hight)); // initialize the render engine
 
     start(width, hight); // start the pickcells system and initialize the graphical window to write the render too

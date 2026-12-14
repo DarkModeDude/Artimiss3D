@@ -51,13 +51,13 @@ struct Engine
         ray RayCast = ActiveCamera.GetRay(x, y);
         vector3 CurrentPosition = RayCast.pos;
         uint8_t value = 0.f;
-        for (int g = 0; g <= 100; g++)
+        for (int g = 0; g <= 30; g++)
         {
             float MinDist = 4096.f;
             for (int i = 0; i < SceneData.size(); i++)
             {
                 MinDist = std::min(SceneData[i]->SDF(CurrentPosition), MinDist);
-                if (MinDist <= 0.0001f)
+                if (MinDist <= 0.01f)
                 {
                     return color(255, 255, 255);
                 }
