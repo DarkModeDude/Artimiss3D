@@ -11,7 +11,7 @@
 
 int main()
 {
-    uint width = 200; uint hight = 100; // "get" the width and hight
+    uint width = 300; uint hight = 300; // "get" the width and hight
     
     // create the scene data and add objects to it:
     std::vector<shape*> objects;
