@@ -59,7 +59,8 @@ struct Engine
                 MinDist = std::min(SceneData[i]->SDF(CurrentPosition), MinDist);
                 if (MinDist <= 0.01f)
                 {
-                    return color(255, 255, 255);
+                    vector3 normal = SceneData[i]->GetNormal(CurrentPosition);
+                    return normal.ToColor();
                 }
             }
             CurrentPosition += (RayCast.dir * MinDist);

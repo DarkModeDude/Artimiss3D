@@ -1,6 +1,8 @@
 #pragma once
 
 #include "RandomMath.hpp"
+#include "color.hpp"
+
 #include <iostream>
 
 struct vector3
@@ -180,5 +182,15 @@ struct vector3
     void log()
     {
         std::cout << "vector3 at: x: " << this->x << ", y: " << this->y << ", z: " << this->z << std::endl;
+    }
+
+    color ToColor()
+    {
+        vector3 NormalizedVersion = this->normalized();
+        return color(
+            (uint8_t)MapRange(-1.f, 1.f, 0.f, 255.f, NormalizedVersion.x),
+            (uint8_t)MapRange(-1.f, 1.f, 0.f, 255.f, NormalizedVersion.y),
+            (uint8_t)MapRange(-1.f, 1.f, 0.f, 255.f, NormalizedVersion.z)
+        );
     }
 };

@@ -13,6 +13,15 @@ struct shape
     {
         return this->pos.dist(point) - 200.f;
     }
+
+    virtual vector3 GetNormal(vector3 point, float precision=0.0001f)
+    {
+        float BaseValue = this->SDF(point);
+        float Xvalue = this->SDF(point + vector3(precision, 0.f, 0.f));
+        float Yvalue = this->SDF(point + vector3(0.f, precision, 0.f));
+        float Zvalue = this->SDF(point + vector3(0.f, 0.f, precision));
+        return vector3(Xvalue - BaseValue, Yvalue - BaseValue, Zvalue - BaseValue).normalized();
+    }
 };
 
 
