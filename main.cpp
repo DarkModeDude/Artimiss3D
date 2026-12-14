@@ -29,7 +29,8 @@ int main()
     while (true)
     {
         // move the camera around the world origin
-        ActiveCamera.pos.rotate(vector3(0.14f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
+        // ActiveCamera.pos.rotate(vector3(0.f, 0.1f, 0.f), vector3(0.f, 0.f, 0.f));
+        ActiveCamera.roll += 4.f;
         ActiveCamera.LookAt(vector3()); // and make it look at the center of the world.... lol
 
         RenderEngine.send(objects, ActiveCamera);

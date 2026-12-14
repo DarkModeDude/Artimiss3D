@@ -14,6 +14,7 @@ struct camera
     float Yfov;
     uint width = 300;
     uint hight = 300;
+    float roll = 0.f;
 
     // allows for non square image ratios without distortion
     void CalculateFov()
@@ -80,6 +81,7 @@ struct camera
         vector3 raydir = this->dir;
         raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->width, -(this->Xfov*0.5), (this->Xfov*0.5), (float)x)), CamUp);
         raydir = raydir.RodrigRotated(degreesToRadians(MapRange(0.f, (float)this->hight, -(this->Yfov*0.5), (this->Yfov*0.5), (float)y)), CamRight);
+        raydir = raydir.RodrigRotated(degreesToRadians(this->roll), this->dir);
         return ray(this->pos, raydir);
     }
 
